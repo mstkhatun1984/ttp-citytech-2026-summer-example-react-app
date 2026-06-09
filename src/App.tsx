@@ -1,50 +1,53 @@
-import { useState } from "react";
-
-
-const Message = ({text}) => {
-    return <>
-    <p>
-        {text}
-    </p>
-
-    </>;
-}
+import { useState } from 'react';
+import Message from './components/Message';
+import './App.css';
 
 const App = () => {
-    //
-    // business logic
-    //
-/*
+  const [messages, setMessages] = useState<string[]>([]);
 
-    const messages = [
-        "Argentina",
-        "Bolivia",
-        "Cambodia",
-    ];
-    */
-   const [messages, setMessages] = useState([]);
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
-    return <>
-    <h1>
-        Chatroom
-    </h1>
+    const form = event.currentTarget;
+    const input = form.elements.namedItem(
+      'incoming_text'
+    ) as HTMLInputElement;
 
-    {
+    const newMessage = input.value.trim();
 
-        messages.map(
-            (text) => <Message text={text}/>
+    if (!newMessage) return;
 
-        )
-    }
+    setMessages([...messages, newMessage]);
 
+    input.value = '';
+  };
 
-    <input/>
-    <button>
-        send
-    </button>
-    </>;
+  return (
+    <>
+      <h1>Mst's Chatroom 💬</h1>
+      <p className="subtitle">
+         City Tech Student Messenger
+      </p>
 
-    
-}
+      <div className="counter">
+        📩 Total Messages: {messages.length}
+      </div>
+
+      {messages.map((text, index) => (
+        <Message key={index} text={text} />
+      ))}
+
+      <form onSubmit={handleSubmit}>
+        <input
+          name="incoming_text"
+          id="incoming_text"
+          placeholder="Type your message..."
+        />
+
+        <button type="submit">Send</button>
+      </form>
+    </>
+  );
+};
 
 export default App;

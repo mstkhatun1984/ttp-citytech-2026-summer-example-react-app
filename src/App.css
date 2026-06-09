@@ -1,3 +1,50 @@
+body {
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #334155
+  );
+  color: white;
+  min-height: 100vh;
+  text-align: center;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+.message {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  padding: 15px;
+  margin: 15px auto;
+  width: 450px;
+  border-radius: 15px;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.message img {
+  border-radius: 50%;
+  border: 2px solid white;
+}
+.subtitle {
+  position: relative;
+  right: 25px;
+  font-size: 20px;
+}
+.counter {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 20px;
+}
+h1 {
+  color: lightblue;
+
+}
 .counter {
   font-size: 16px;
   padding: 5px 10px;
